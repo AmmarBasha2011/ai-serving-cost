@@ -48,6 +48,15 @@ cache share 60% -> $0.020000/request
 
 `--json` for machine output.
 
+## Tests
+
+```
+python3 -m unittest discover -s tests
+```
+
+Standard library only, no network: the cases run the CLI in a subprocess and
+import the module for the clamping contract.
+
 ## Honest limits
 
 The tool treats rates as flat inputs and does not model tiered pricing,
