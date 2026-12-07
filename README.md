@@ -50,6 +50,15 @@ cache share 60% -> $0.020000/request
 `share_a`, `share_b`, `cost_a`, `cost_b`, `winner` (`null` on a tie) and
 `saved`, and still exits 1 on a tie.
 
+## Tests
+
+```
+python3 -m unittest discover -s tests
+```
+
+Standard library only, no network: the cases run the CLI in a subprocess and
+import the module for the clamping contract.
+
 ## Honest limits
 
 The tool treats rates as flat inputs and does not model tiered pricing,
