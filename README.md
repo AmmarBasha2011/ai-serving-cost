@@ -17,8 +17,10 @@ leaves your machine.
 - **Request cost** = input cost after the cache discount + output cost
   + per-request fee. A 30% cached share bills 70% of input tokens at
   the full rate; the cache never touches the output side.
-- **Cache savings** = full-rate input cost x cached share, floored at a
-  share of 0..1 so a bad telemetry number cannot produce negative cost.
+- **Cache savings** = full-rate input cost x cached share. `--cache-share`
+  and both values of `--compare` have to be from 0 to 1: a value outside is
+  a usage error rather than a number the tool quietly clamps, so the share
+  on screen is always the share the dollars were computed with.
 - **Monthly bill** = request cost x requests/day x 30.
 
 ## Usage
