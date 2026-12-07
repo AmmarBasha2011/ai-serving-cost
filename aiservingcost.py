@@ -42,6 +42,14 @@ def _nonneg(text):
     return val
 
 
+def _share(text):
+    val = _nonneg(text)
+    if val > 1.0:
+        raise argparse.ArgumentTypeError(
+            f"must be a share of input traffic from 0 to 1, 0.3 = 30%, got {val}")
+    return val
+
+
 def main():
     p = argparse.ArgumentParser(
         description="Serving cost math for AI workloads.")
@@ -53,13 +61,13 @@ def main():
                    help="input dollars per million tokens")
     p.add_argument("--out-rate", type=_nonneg, default=15.0,
                    help="output dollars per million tokens")
-    p.add_argument("--cache-share", type=_nonneg, default=0.3,
+    p.add_argument("--cache-share", type=_share, default=0.3,
                    help="cached share of input traffic, 0..1")
     p.add_argument("--per-request", type=_nonneg, default=0.0005,
                    help="per-request fee in dollars")
     p.add_argument("--req-day", type=_nonneg, default=20_000.0,
                    help="requests per day")
-    p.add_argument("--compare", nargs=2, type=_nonneg,
+    p.add_argument("--compare", nargs=2, type=_share,
                    metavar=("SHARE_A", "SHARE_B"),
                    help="request cost at two cache shares")
     p.add_argument("--json", action="store_true", help="machine output")
