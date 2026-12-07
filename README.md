@@ -46,7 +46,9 @@ cache share 60% -> $0.020000/request
 60% wins, saves $0.009000/request
 ```
 
-`--json` for machine output.
+`--json` for machine output. In `--compare` mode it prints one object with
+`share_a`, `share_b`, `cost_a`, `cost_b`, `winner` (`null` on a tie) and
+`saved`, and still exits 1 on a tie.
 
 ## Honest limits
 

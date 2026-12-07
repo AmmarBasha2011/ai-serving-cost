@@ -79,10 +79,21 @@ def main():
                           share_a, a.per_request)
         cb = request_cost(a.in_tokens, a.out_tokens, a.in_rate, a.out_rate,
                           share_b, a.per_request)
-        if abs(ca - cb) < 1e-12:
+        tie = abs(ca - cb) < 1e-12
+        winner = None if tie else (share_a if ca < cb else share_b)
+        if a.json:
+            print(json.dumps({
+                "share_a": share_a,
+                "share_b": share_b,
+                "cost_a": round(ca, 6),
+                "cost_b": round(cb, 6),
+                "winner": winner,
+                "saved": round(abs(ca - cb), 6),
+            }))
+            return 1 if tie else 0
+        if tie:
             print("tie: the two cache shares cost the same")
             return 1
-        winner = share_a if ca < cb else share_b
         print(f"cache share {share_a:.0%} -> ${ca:.6f}/request")
         print(f"cache share {share_b:.0%} -> ${cb:.6f}/request")
         print(f"{winner:.0%} wins, saves ${abs(ca - cb):.6f}/request")
